@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>로또 번호 추천기</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .set {
+      margin-top: 20px;
+    }
+    .ball {
+      display: inline-block;
+      width: 45px;
+      height: 45px;
+      line-height: 45px;
+      border-radius: 50%;
+      background-color: #ffcc00;
+      margin: 5px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎲 로또 번호 5세트 추천</h1>
+  <button onclick="generateLotto()">번호 5세트 받기</button>
+
+  <div id="numbers"></div>
+
+  <script>
+    function generateOneSet() {
+      let numbers = [];
+
+      while (numbers.length < 6) {
+        let num = Math.floor(Math.random() * 45) + 1;
+        if (!numbers.includes(num)) {
+          numbers.push(num);
+        }
+      }
+
+      return numbers.sort((a, b) => a - b);
+    }
+
+    function generateLotto() {
+      let resultHTML = "";
+
+      for (let i = 0; i < 5; i++) {
+        let set = generateOneSet();
+
+        resultHTML += `<div class="set">`;
+        set.forEach(n => {
+          resultHTML += `<span class="ball">${n}</span>`;
+        });
+        resultHTML += `</div>`;
+      }
+
+      document.getElementById("numbers").innerHTML = resultHTML;
+    }
+  </script>
+
+</body>
+</html>
